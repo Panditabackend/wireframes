@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+  <title> PetLink - Prototipo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app" role="application" aria-label="PetLink prototipo">
+
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img src="LOGO.png" alt="PetLink Logo" style="width:100%;height:100%;object-fit:contain">
+        </div>
+        <div>
+          <h1>PetLink</h1>
+          <div class="muted" style="font-size:12px">Chía - Cundinamarca </div>
+        </div>
+      </div>
+      <!-- espacio -->
+    </header>
+
+    <main id="main">
+      <!-- 1 Bienvenida -->
+      <section id="screen-1" class="screen active" aria-labelledby="s1">
+        <div class="card">
+          <h2 id="s1">Bienvenido a PetLink</h2>
+          <p class="small">Conecta con refugios, adopta y ayuda desde Chía.</p>
+          <div style="height:12px"></div>
+          <button class="btn primary" onclick="goTo(2)">Comenzar</button>
+          <div style="height:10px"></div>
+        </div>
+
+      </section>
+
+      <!-- 2 Registro / Login -->
+      <section id="screen-2" class="screen" aria-labelledby="s2">
+        <div class="card">
+          <h2 id="s2">Crear cuenta / Iniciar sesión</h2>
+          <p class="small">Regístrate como adoptante o fundación</p>
+          <div style="height:8px"></div>
+
+          <label>Correo</label>
+          <input id="r-email" type="email" placeholder="tucorreo@ejemplo.com">
+          <label style="margin-top:8px">Contraseña</label>
+          <input id="r-pass" type="password" placeholder="Contraseña">
+          <div style="height:8px"></div>
+          <label class="small-label">¿Eres fundación?</label>
+          <select id="r-role">
+            <option value="adoptante">No, soy adoptante</option>
+            <option value="fundacion">Sí, soy fundación</option>
+          </select>
+
+          <div style="height:10px"></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn primary" onclick="alert('Cuenta creada (simulado)');goTo(4)">Crear cuenta</button>
+            <button class="btn ghost" onclick="alert('Iniciar sesión (simulado)');goTo(4)">Iniciar sesión</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3 Selección perfil / Explorar -->
+      <section id="screen-3" class="screen" aria-labelledby="s3">
+        <div class="card">
+          <h2 id="s3">Explorar - Selecciona una vista</h2>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+            <button class="btn primary" onclick="goTo(4)">Ver como Adoptante</button>
+            <button class="btn ghost" onclick="goTo(10)">Ver como Fundación</button>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Home / Buscador -->
+      <section id="screen-4" class="screen" aria-labelledby="s4">
+        <div class="card">
+          <h2 id="s4">Buscar mascotas</h2>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <input id="q" placeholder="Buscar por especie">
+            <button class="btn primary" onclick="goTo(5)">Buscar</button>
+          </div>
+          <div style="height:10px"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn ghost" onclick="applyFilter('Perro')">Perro</button>
+            <button class="btn ghost" onclick="goTo(5)">Gato</button>
+            <button class="btn ghost" onclick="applyFilter('Otro')">Otro</button>
+
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h2 class="muted" style="margin:0">Destacados</h2>
+            <button class="btn ghost" onclick="goTo(5)" style="font-size:13px">Ver todos</button>
+          </div>
+          <div class="pet-grid" id="featured">
+            <!-- populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 Gatos disponibles -->
+      <section id="screen-5" class="screen" aria-labelledby="s5">
+        <div class="card">
+          <h2 id="s5">Resultados en Chía</h2>
+          <p class="muted">Encongtramos estas mascotas cerca de ti</p>
+        </div>
+        <div class="card">
+          <div id="cats-grid" class="pet-grid">
+            <!-- cards JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 Lista de mascotas (resultados) -->
+      <section id="screen-6" class="screen" aria-labelledby="s6">
+        <div class="card">
+          <h2 id="s6">Resultados en Chía</h2>
+          <p class="muted">Encontramos estas mascotas cerca de ti</p>
+        </div>
+        <div class="card">
+          <div id="results" class="pet-grid">
+            <!-- cards JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 Perfil de mascota -->
+      <section id="screen-7" class="screen" aria-labelledby="s7">
+        <div class="card">
+          <h2 id="s7">Ficha: Nube</h2>
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <div style="flex:1">
+              <img src="img/NUBE.jpg" alt="Nube"
+                style="width:100%;border-radius:10px;object-fit:cover;margin-bottom:8px">
+              <div class="muted">4 años • Tamaño mediano • Esterilizada • Vacunas al día •Compatible con otros
+                animales•Compatible con niños</div>
+              <div style="height:8px"></div>
+              <p class="muted">Historia: Rescatada en carretera. Muy cariñosa y sociable. Ideal para hogar con patio.
+              </p>
+            </div>
+            <div style="width:120px">
+              <div class="card small">
+                <strong>Refugio:</strong>
+                <div class="muted">Casa Peluda</div>
+                <div style="height:8px"></div>
+                <div class="muted">Tel: 300 123 4567</div>
+                <div style="height:8px"></div>
+                <button class="btn primary" onclick="goTo(8)">Solicitar adopción</button>
+                <div style="height:8px"></div>
+                <button class="btn ghost" onclick="goTo(9)">Chatear con fundación</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="muted">Ubicación del refugio</h3>
+          <div class="map">[Mapa placeholder - Casa Peluda • Chía]</div>
+        </div>
+      </section>
+
+      <!-- 8 Formulario de adopción -->
+      <section id="screen-8" class="screen" aria-labelledby="s8">
+        <div class="card">
+          <h2 id="s8">Formulario de solicitud de adopción</h2>
+          <p class="muted">Completa los datos para que la fundación revise tu solicitud</p>
+
+          <label>Nombre completo</label>
+          <input id="ad-name" placeholder="Nombre y apellidos">
+
+          <label style="margin-top:8px">Teléfono</label>
+          <input id="ad-phone" placeholder="300 000 0000">
+
+          <label style="margin-top:8px">Dirección</label>
+          <input id="ad-address" placeholder="Barrio, calle">
+
+          <label style="margin-top:8px">Tipo de vivienda</label>
+          <select id="ad-home">
+            <option>Casa con patio</option>
+            <option>Apartamento</option>
+            <option>Finca</option>
+          </select>
+
+          <label style="margin-top:8px">¿Tienes otras mascotas?</label>
+          <select id="ad-other">
+            <option>No</option>
+            <option>Sí</option>
+          </select>
+
+          <label style="margin-top:8px">Motivo de adopción</label>
+          <textarea id="ad-motive" placeholder="Explique por qué desea adoptar"></textarea>
+
+
+          <div style="height:12px"></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn primary" onclick="submitAdoption()">Enviar solicitud</button>
+            <button class="btn ghost" onclick="goTo(7)">Cancelar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9 Confirmación / Estado -->
+      <section id="screen-9" class="screen" aria-labelledby="s9">
+        <div class="card">
+          <h2 id="s9">Solicitud enviada</h2>
+          <p class="muted">Tu solicitud ha sido enviada a la fundación. Te contactarán por teléfono o mensaje en las
+            próximas 48 horas.</p>
+          <div style="height:10px"></div>
+          <div class="card">
+            <strong>Estado:</strong> <span class="status">Pendiente de revisión</span>
+            <ul class="muted" style="margin-top:10px">
+              <li>01 - Solicitud recibida</li>
+              <li>02 - Revisión de fundación</li>
+              <li>03 - Programación de visita</li>
+            </ul>
+          </div>
+          <div style="height:10px"></div>
+          <button class="btn primary" onclick="goTo(4)">Volver al listado</button>
+        </div>
+      </section>
+
+      <!-- 10 Panel Fundación (vista pública) -->
+      <section id="screen-10" class="screen" aria-labelledby="s10">
+        <div class="card">
+          <h2 id="s10">Perfil Fundación - Casa Peluda</h2>
+          <p class="muted">Información pública del refugio</p>
+
+          <div style="height:8px"></div>
+          <label>Nombre</label>
+          <input value="Casa Peluda" disabled>
+
+          <label style="margin-top:8px">Teléfono</label>
+          <input value="300 123 4567" disabled>
+
+          <label style="margin-top:8px">Descripción</label>
+          <textarea
+            disabled>Refugio comunitario que rescata perros y gatos en Chía. Contamos con programas de esterilización y adopción responsable.</textarea>
+
+          <div style="height:8px"></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn primary" onclick="goTo(11)">Ir al panel administrativo</button>
+            <button class="btn ghost" onclick="goTo(4)">Ver mascotas</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 Panel administrativo (fundación) -->
+      <section id="screen-11" class="screen" aria-labelledby="s11">
+        <div class="card">
+          <h2 id="s11">Panel Administrativo - Casa Peluda</h2>
+          <p class="muted">Gestión de fichas y solicitudes </p>
+
+          <div style="height:8px"></div>
+          <div style="display:flex;gap:8px;flex-direction:column">
+            <button class="btn primary" onclick="goTo(12)">Registrar nueva mascota</button>
+            <button class="btn ghost" onclick="goTo(13)">Gestionar solicitudes</button>
+          </div>
+
+          <div style="height:12px"></div>
+          <h3 class="muted">Resumen</h3>
+          <ul class="list">
+            <li>Animales activos <strong>12</strong></li>
+            <li>Solicitudes pendientes <strong>3</strong></li>
+
+          </ul>
+        </div>
+      </section>
+
+      <!-- 12 Registro de mascota (CRUD) -->
+      <section id="screen-12" class="screen" aria-labelledby="s12">
+        <div class="card">
+          <h2 id="s12">Registrar mascota</h2>
+          <label>Nombre</label>
+          <input id="pet-name" placeholder="Nombre de la mascota">
+          <label style="margin-top:8px">Edad</label>
+          <input id="pet-age" placeholder="Años / meses">
+          <label style="margin-top:8px">Sexo</label>
+          <select id="pet-sex">
+            <option>Hembra</option>
+            <option>Macho</option>
+          </select>
+          <label style="margin-top:8px">Estado de salud</label>
+          <input id="pet-health" placeholder="Vacunas, esterilización">
+          <label style="margin-top:8px">Compatibilidad</label>
+          <select id="pet-compatibilidad">
+            <option>bebés</option>
+            <option>niños</option>
+            <option>gatos</option>
+            <option>perros</option>
+            <option>aves</option>
+            <option>niños,otros animales</option>z
+          </select>
+          <label style="margin-top:8px">Descripción</label>
+          <textarea id="pet-desc" placeholder="Historia breve"></textarea>
+          <label style="margin-top:8px">Foto</label>
+          <input id="pet-file" type="file" accept="image/*">
+          <div style="height:10px"></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn primary" onclick="savePet()">Guardar mascota</button>
+            <button class="btn ghost" onclick="goTo(11)">Cancelar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13 Gestión de solicitudes -->
+      <section id="screen-13" class="screen" aria-labelledby="s13">
+        <div class="card">
+          <h2 id="s13">Solicitudes de adopción</h2>
+          <p class="muted">Revisa y aprueba solicitudes recibidas</p>
+          <ul class="list" id="requestsList">
+            <!-- Example items -->
+            <li>
+              <div>
+                <strong>María Pérez</strong>
+                <div class="muted">Nube • Solicitud recibida • 02/11</div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button class="btn primary" onclick="approveRequest(this)">Aprobar</button>
+                <button class="btn ghost" onclick="rejectRequest(this)">Rechazar</button>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Juan R.</strong>
+                <div class="muted">Manchas • Solicitud recibida • 30/10</div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button class="btn primary" onclick="approveRequest(this)">Aprobar</button>
+                <button class="btn ghost" onclick="rejectRequest(this)">Rechazar</button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 14 Verificación / cierre -->
+      <section id="screen-14" class="screen" aria-labelledby="s14">
+        <div class="card">
+          <h2 id="s14">Verificación</h2>
+          <p class="muted">Proceso de verificación de fundaciones </p>
+
+
+      </section>
+
+    </main>
+
+    <footer class="nav">
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="prev" onclick="nav(-1)" disabled>Anterior</button>
+        <button class="btn" id="next" onclick="nav(1)">Siguiente</button>
+      </div>
+      <div class="center muted" id="pager" style="font-size:13px">Pantalla 1 / 12</div>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
